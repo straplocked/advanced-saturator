@@ -1,0 +1,10 @@
+[submodule "JUCE"]
+	path = JUCE
+	url = https://github.com/juce-framework/JUCE.git
+	ignore = dirty
+[submodule "libs/pfs-core"]
+	path = libs/pfs-core
+	url = https://github.com/straplocked/pfs-core
+[submodule "libs/clap-juce-extensions"]
+	path = libs/clap-juce-extensions
+	url = https://github.com/free-audio/clap-juce-extensions.git
