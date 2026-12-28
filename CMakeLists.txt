@@ -58,6 +58,8 @@ juce_add_plugin(AdvancedSaturator
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
+    MICROPHONE_PERMISSION_ENABLED TRUE
+    MICROPHONE_PERMISSION_TEXT "The standalone app plays your microphone or instrument through the saturator."
     COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE AStP
     PLUGIN_CODE Adst
@@ -79,9 +81,9 @@ if(HAS_CLAP)
     )
 endif()
 
-# JUCE signs the VST3 and the AU for use on this Mac. Do the same for the rest.
+# Sign the finished bundles for use on this Mac. JUCE only does so for the copies it installs.
 if(APPLE)
-    foreach(format IN ITEMS CLAP Standalone)
+    foreach(format IN ITEMS VST3 AU CLAP Standalone)
         if(TARGET AdvancedSaturator_${format})
             add_custom_command(TARGET AdvancedSaturator_${format} POST_BUILD
                 COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:AdvancedSaturator_${format}>"

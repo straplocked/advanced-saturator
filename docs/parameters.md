@@ -53,3 +53,5 @@ Presets leave Quality, Delta, Bypass, Solo and Mute alone.
 | MIDI | | Velocity, mod wheel, pitch bend, aftertouch, key |
 
 16 connections: `modN_source`, `modN_target`, `modN_amount` (-100 to 100 % of the control's range).
+
+The AU is registered as a plain effect, so some hosts may not send it MIDI. Use the VST3 for the MIDI sources.
