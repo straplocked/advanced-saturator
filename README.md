@@ -30,6 +30,7 @@ Split the sound, drive each part on its own, and let an LFO or the sound itself 
 - **71 presets** for vocals, talk and comedy, drums, guitars, bass, synths, jams, buses, mastering and creative use, and your own with [import and export](docs/presets.md)
 - Undo/redo, A/B, MIDI learn, resizable window with bigger text up to 200 %, a help text for every control
 - **Track link**: shares its track's spectrum, so the Clashes panel of Advanced EQ and Advanced MB can include it
+- **[All plugins in one window](https://github.com/straplocked/pfs-core/blob/main/docs/all-plugins.md):** see and change the Advanced plugins of every track from here
 
 ![Six bands](docs/images/six-bands.png)
 

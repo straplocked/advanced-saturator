@@ -120,6 +120,7 @@ HeaderToolbar::HeaderToolbar (AdvancedSaturatorProcessor& p)
     bypassAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (
         apvts, Params::kBypass, bypassButton);
     setupIconButton (viewButton, "header.view");
+    setupIconButton (allButton, "header.all");
     viewButton.onClick = [this]
     {
         juce::PopupMenu menu;
@@ -192,9 +193,12 @@ void HeaderToolbar::resized()
 
     bounds.removeFromLeft (8);
 
-    // === Right side: View, MIDI, Delta, Bypass ===
+    // === Right side: View, All, MIDI, Delta, Bypass ===
     auto viewArea = bounds.removeFromRight (36);
     viewButton.setBounds (viewArea.withHeight (btnH).withCentre (viewArea.getCentre()));
+    bounds.removeFromRight (4);
+    auto allArea = bounds.removeFromRight (28);
+    allButton.setBounds (allArea.withHeight (btnH).withCentre (allArea.getCentre()));
     bounds.removeFromRight (4);
     auto midiArea = bounds.removeFromRight (36);
     midiLearnButton.setBounds (midiArea.withHeight (btnH).withCentre (midiArea.getCentre()));

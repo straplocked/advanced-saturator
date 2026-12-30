@@ -32,10 +32,22 @@ AdvancedSaturatorProcessor::AdvancedSaturatorProcessor()
     {
         parameterUndo->performAsOneStep (change);
     });
+
+    pfs::SettingsPublisher::Plugin plugin;
+    plugin.controls = { Params::band (0, "drive"), "output_gain", Params::band (0, Params::kStyle), "mix",
+                        Params::band (0, "tone"), Params::band (0, "dynamics"), Params::band (0, "lowcut"),
+                        Params::band (0, "highcut"), "input_gain", Params::kAutoGain, Params::kQuality,
+                        Params::band (0, "bias") };
+    plugin.shortNames = { "Drive", "Output", "Style", "Mix", "Tone", "Dynamics", "Low Cut", "High Cut", "Input", "Auto Gain",
+                          "Quality", "Bias" };
+    plugin.bypass = Params::kBypass;
+    plugin.hostTrack = &hostTrack;
+    settingsPublisher = std::make_unique<pfs::SettingsPublisher> (trackLink, apvts, undoManager, presetManager, plugin);
 }
 
 AdvancedSaturatorProcessor::~AdvancedSaturatorProcessor()
 {
+    settingsPublisher.reset();
     presetManager.setUndoableChangeHandler (nullptr);
     parameterUndo.reset();
 }

@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <pfs_core/pfs_core.h>
 #include <juce_graphics/juce_graphics.h>
 #include <algorithm>
 #include <array>
@@ -65,5 +66,11 @@ namespace ColourPalette
         if (t < 0.5f)  return ember.interpolatedWith (orange, t * 2.0f);
         if (t < 0.85f) return orange.interpolatedWith (yellow, (t - 0.5f) / 0.35f);
         return yellow.interpolatedWith (white, (t - 0.85f) / 0.15f);
+    }
+
+    /** Colours for the shared window with the plugins of all tracks. */
+    inline pfs::ClashColours clashColours()
+    {
+        return { panelTop(), knobBackground(), gridLineStrong(), textBright(), textDim(), accent() };
     }
 }
