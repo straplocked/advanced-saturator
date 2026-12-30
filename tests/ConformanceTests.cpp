@@ -10,6 +10,7 @@
 #include <pfs_test/Presets.h>
 #include <pfs_test/TrackLink.h>
 #include <pfs_test/Window.h>
+#include <pfs_test/AllPlugins.h>
 #include "PluginProcessor.h"
 
 namespace
@@ -107,3 +108,4 @@ static pfs::test::ConformanceTests conformanceTests (makeConfig());
 static pfs::test::TrackLinkTests<AdvancedSaturatorProcessor> trackLinkTests ("AdvancedSaturator");
 static pfs::test::PresetTests<AdvancedSaturatorProcessor> presetTests ("AdvancedSaturator", "mix");
 static pfs::test::WindowTests<AdvancedSaturatorProcessor> windowTests ("AdvancedSaturator");
+static pfs::test::AllPluginsTests<AdvancedSaturatorProcessor> allPluginsTests ("AdvancedSaturator");

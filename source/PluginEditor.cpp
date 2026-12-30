@@ -53,6 +53,7 @@ AdvancedSaturatorEditor::AdvancedSaturatorEditor (AdvancedSaturatorProcessor& p)
     const auto saved = processor.getEditorSize();
     setContentSize (saved.x > 0 ? saved.x : Constants::kDefaultEditorWidth, saved.y > 0 ? saved.y : Constants::kDefaultEditorHeight);
     sizeIsSaved = true;
+    addAllPlugins (p.getTrackLink(), ColourPalette::clashColours(), header.getAllButton(), header, help);
     startTimerHz (Constants::kUITimerHz);
 }
 
